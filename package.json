@@ -1,0 +1,12 @@
+{
+  "name": "last-standing-game",
+  "private": true,
+  "version": "9.16.0-dev",
+  "description": "Last Standing web game project - playable web assets + Android WebView wrapper",
+  "scripts": {
+    "dev": "node tools/serve-web.mjs",
+    "start": "node tools/serve-web.mjs",
+    "serve": "node tools/serve-web.mjs",
+    "check": "node --check app/src/main/assets/anim-extras.js"
+  }
+}

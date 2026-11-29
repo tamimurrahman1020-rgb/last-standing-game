@@ -1,0 +1,32 @@
+# Build / IDE
+.gradle/
+/build/
+/app/build/
+/local.properties
+*.iml
+.idea/
+.DS_Store
+
+# APKs / generated
+*.apk
+*.aab
+
+# Dev panel backups
+.dev_backups/
+
+# Logs/temp
+*.log
+/tmp/
+/data/data/com.termux/files/usr/tmp/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+
+# OS/editor
+.vscode/
+*.swp

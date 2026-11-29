@@ -1,0 +1,70 @@
+LAST STANDING - V2 CHANGES (Battle Royale mode)
+1. 12 usable guns (assets/guns/*.glb, textured, glow) - switch with bottom bar, ◀ ▶ buttons, or keys 1-9 / Q / E. R = reload, F = fire.
+   Per-gun damage, fire rate, magazine, reload time, recoil, spread, pellets (shotgun), headshot x2.
+2. Pro sound: assets/sfx/* (3 fire variants per gun, reload, hit, equip, dry-fire, hitmarker, headshot, kill).
+3. Building collision: walls block you, floors/stairs are walkable, doorways are open - you can enter every house (uses the map's COL meshes).
+   34 extra enterable houses are generated in sparse areas of the island (balance), each with 3 rooms, windows, furniture.
+4. Loot (ammo / medkit / armor) inside houses; 14 AI bots (3 tiers) that patrol, chase and shoot; respawning squads after a win.
+5. New HUD: minimap, alive/kills, kill feed, health + armor bars, weapon bar with gun icons, ammo card, reload ring, dynamic crosshair,
+   hit/headshot markers, damage vignette + direction arrow, new ELIMINATED screen with stats.
+NOT DONE: lobby Armory page and restyle of the lobby screens (HUD only).
+
+V8.0 - ANIMATION + MOVEMENT UPDATE
+1. New procedural gait system (ProcAnim in index.html): IK-baked WALK / JOG / RUN / SPRINT cycles with real foot planting
+   (feet no longer slide), pelvis bounce, torso counter-rotation, arm swing, heel-strike / toe-off foot roll.
+   Every locomotion clip has a *Gun variant (rifle carry). New Idle (breathing + weight shift), IdleGun, Jump, DoubleJump, Fall, Land.
+2. Running system (Battle Royale): stick pressure = walk -> jog -> run (0.5 - 4.4 m/s); SPRINT (7 m/s) by the new SPRINT button
+   or by holding the stick at the rim for 0.5 s. Sprint stops on fire / reload / release. Backpedal is slower.
+3. Third person: clip chosen by speed with phase-synced crossfades, playback rate = speed / clip speed (no sliding),
+   strafe turns the body toward travel direction, backward = reversed gait, Land clip, gun bobs with the pelvis,
+   sprint = low-ready gun carry (muzzle drops, weapon cants).
+4. First person: camera bob + roll now follow the real footfall cycle (heavier when sprinting), sprint FOV kick,
+   hands/gun gait phase locked to the same cycle.
+5. Bots: articulated legs (thigh + knee), elbows, hip/torso twist, bounce and lean that scale with speed; rifle-aim arms.
+6. versionCode 71 / versionName 8.0 (bump forces the WebView to refresh the cached index.html).
+
+V8.1 - FIX + QUALITY UPDATE
+1. Left hand glitch fixed: gun pose is now computed BEFORE the arms read it (was one frame late -> jitter); TPP left-hand IK no longer snaps during reload.
+2. Loading video is truly fullscreen (fixed 100vw/100vh, cover, no controls, display-cutout aware, hardware layer).
+3. Graphics default HIGH + view distance FAR (one-time migration), antialiasing ON, render scale up to 2.5x, richer sun light.
+4. Gun skins: animated emissive pulse + additive energy shell + sweep glow (Elite stronger), flashes on fire.
+5. Guns ~24% longer and ~32% thicker (first person, third person and lobby).
+
+V8.2 - LEFT HAND FIX 2
+1. First person: both wrists are now attached to the gun's REAL transform (position + rotation) so the support hand no longer detaches/jitters during fire kick, reload, weapon switch and sprint.
+2. Third person: support-hand IK target is low-pass filtered (no frame-to-frame jitter).
+
+V8.3 - SPINNING LEFT ARM + REALISTIC GROUND
+1. Third person: shoulder/spine tweaks were ADDED every frame on bones the clip doesn't animate -> left arm kept rotating, torso bent. Now restored each frame before re-applying.
+2. Lighting toned down (houses no longer glow white).
+3. Ground: neon grass replaced by procedural realistic grass/dry grass/mud variation shader (world-space multi-octave noise), roads get grit; buildings/foliage colors toned.
+
+V8.4 - SKY / SUN / BRIGHTNESS / FIRE-WHILE-RUNNING / PERF
+1. New real sky dome (gradient, sun disc + glow, moving procedural clouds) replacing the screen-space sky texture and the fixed sun sprite; the directional light now matches the sun direction.
+2. Scene brightness restored (v8.3 was too dark); coloured lobby point lights are disabled in matches (cleaner colours, cheaper shaders).
+3. Running + firing: body keeps the running lean instead of snapping to aim, smoother turn -> legs and torso no longer fight.
+4. Guns reduced a bit (length x1.12, thickness x1.16).
+5. Render scale capped to 1.75x (2.5x caused frame drops, especially inside houses).
+
+V9.2 - ANIMATION EXTRAS (anim-extras.js)
+1. Shell casings eject from the weapon on every shot (physical arc, bounce, fade). Pooled, skipped on LOW graphics or when the lag killer is active.
+2. Magazine drops out ~22% into a reload (falls, bounces, fades); cancelled if the reload is cancelled.
+3. Haptics via navigator.vibrate: fire (stronger for heavy guns), landing (scaled by impact), reload start/finish. Set SAVE.haptics = 0 to disable.
+4. AndroidManifest: VIBRATE permission added; stray application attributes (hardwareAccelerated / allowBackup) moved inside the <application> tag.
+5. versionCode 78 / versionName 9.2-anim (forces the WebView to refresh index.html).
+
+V9.3 - RUNNING WITH GUN: TORSO + ARMS
+1. ProcAnim gun-carry: torso counter-twist x2 (0.35 -> 0.75), spine absorbs the step bounce more, shoulder/arm swing x3.5, elbows flex with the stride.
+2. Third person: rifle grip targets and gun direction now follow the stride wave and step bounce (hands and chest move with each step) while jogging/sprinting.
+
+V9.4 - NO SNAKE RUN + RIFLE HELD LOWER
+1. Gun-carry gait: torso/hip yaw and roll reduced (side-to-side wiggle gone); stride now moves hands up/down, not left/right.
+2. Third person: rifle carried in front of the chest (grip 10cm lower, less across-body angle) instead of resting on the shoulder; ADS/firing height unchanged.
+
+V9.5 - LESS BOUNCE + ELBOW BEND
+1. Hip bob in the walk/jog/run/sprint clips roughly halved; hand/gun step bounce back to small values.
+2. Third person: right arm kept at ~86% of full reach while carrying (elbow visibly bent); rifle grip only 5cm below chest line. Firing/ADS unchanged.
+
+V9.6 - STRAFE LEGS + VISIBLE ELBOWS
+1. Third person: while moving sideways the body now turns up to ~70 deg toward the travel direction (was ~34 deg), so the forward run cycle reads as real sideways steps; small turn (max ~24 deg) while firing.
+2. Elbows flare outward/down (pole vectors) and the right arm is kept at ~78% reach, so the bend is visible from behind with the coat on.

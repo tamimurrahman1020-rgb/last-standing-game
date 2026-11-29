@@ -1,0 +1,22 @@
+{
+  "name": "Last Standing Web Game Dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Game Preview", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "npm install --ignore-scripts --no-audit --no-fund || true",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": false,
+        "files.eol": "\n"
+      },
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-vscode.live-server"
+      ]
+    }
+  }
+}
